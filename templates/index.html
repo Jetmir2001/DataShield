@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DataShield | Data Quality Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- ==================================
+         SIDEBAR
+    =================================== -->
+
+    <aside class="sidebar">
+
+        <a href="/" class="brand">
+            <div class="brand-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <span>DataShield</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/history" class="nav-link">
+                <i data-lucide="history"></i>
+                <span>Analysis History</span>
+            </a>
+
+            <a href="/compare" class="nav-link">
+                <i data-lucide="git-compare-arrows"></i>
+                <span>Compare Datasets</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-label">INFORMATION</div>
+
+            <a href="#about" class="nav-link">
+                <i data-lucide="info"></i>
+                <span>About DataShield</span>
+            </a>
+
+            <div class="sidebar-status">
+                <span class="status-indicator"></span>
+
+                <div>
+                    <strong>System ready</strong>
+                    <small>DataShield workspace</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================
+         MAIN APPLICATION
+    =================================== -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="topbar-label">
+                    Data Quality Management
+                </span>
+
+                <div class="user-avatar">DS</div>
+            </div>
+
+        </header>
+
+
+        <!-- ==================================
+             DASHBOARD CONTENT
+        =================================== -->
+
+        <main class="container">
+
+            <!-- PAGE INTRO -->
+
+            <section class="page-heading">
+
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Monitor your datasets, evaluate data quality
+                        and identify issues in one place.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 GLOBAL STATISTICS
+            =================================== -->
+
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Datasets</span>
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <p class="stat-value">
+                        {{ stats.total_datasets }}
+                    </p>
+
+                    <small>Datasets analyzed</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Average Quality</span>
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <p class="stat-value">
+                        {{ stats.average_score }}/100
+                    </p>
+
+                    <small>Average quality score</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Issues</span>
+                        <i data-lucide="alert-circle"></i>
+                    </div>
+
+                    <p class="stat-value">
+                        {{ stats.total_issues }}
+                    </p>
+
+                    <small>Issues detected</small>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Best Score</span>
+                        <i data-lucide="trophy"></i>
+                    </div>
+
+                    <p class="stat-value">
+                        {{ stats.best_score }}/100
+                    </p>
+
+                    <small>Highest quality score</small>
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 UPLOAD DATASET
+            =================================== -->
+
+            <section class="upload-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">GET STARTED</span>
+                        <h2>Analyze a dataset</h2>
+
+                        <p>
+                            Upload your spreadsheet to discover
+                            quality issues and improve your data.
+                        </p>
+                    </div>
+
+                    <div class="upload-icon">
+                        <i data-lucide="file-up"></i>
+                    </div>
+                </div>
+
+
+                <div class="upload-area">
+
+                    <div class="upload-file-icon">
+                        <i data-lucide="file-spreadsheet"></i>
+                    </div>
+
+                    <h3>Select your dataset</h3>
+
+                    <p>
+                        Choose a CSV or Excel file from your computer.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".csv,.xlsx"
+                    >
+
+                    <button id="uploadButton">
+                        <i data-lucide="scan-search"></i>
+                        Upload and Analyze
+                    </button>
+
+                    <p class="file-support">
+                        Supported formats: CSV and XLSX
+                    </p>
+
+                    <p id="fileMessage"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 ANALYSIS RESULTS
+            =================================== -->
+
+            <section id="results" class="results-section" hidden>
+
+                <div class="results-heading">
+
+                    <div>
+                        <span class="eyebrow">ANALYSIS REPORT</span>
+
+                        <h2>Dataset Analysis</h2>
+
+                        <p>
+                            Review the structure, quality and
+                            detected issues in your dataset.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- DATASET METRICS -->
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Rows</span>
+                            <i data-lucide="rows-3"></i>
+                        </div>
+
+                        <p id="totalRows">0</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Columns</span>
+                            <i data-lucide="columns-3"></i>
+                        </div>
+
+                        <p id="totalColumns">0</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Issues</span>
+                            <i data-lucide="alert-triangle"></i>
+                        </div>
+
+                        <p id="totalIssues">0</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Dataset Quality</span>
+                            <i data-lucide="shield-check"></i>
+                        </div>
+
+                        <p id="dashboardQuality">0/100</p>
+                    </div>
+
+                </div>
+
+
+                <!-- CHARTS -->
+
+                <div class="dashboard-charts">
+
+                    <div class="chart-card">
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Data Quality Issues</h3>
+                                <p>Distribution of detected issues</p>
+                            </div>
+
+                            <i data-lucide="chart-pie"></i>
+                        </div>
+
+                        <canvas id="issuesChart"></canvas>
+                    </div>
+
+
+                    <div class="chart-card">
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Missing Values</h3>
+                                <p>Missing data across columns</p>
+                            </div>
+
+                            <i data-lucide="chart-column"></i>
+                        </div>
+
+                        <canvas id="missingChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- QUALITY SCORE -->
+
+                <section class="quality-score-card">
+
+                    <div>
+                        <span class="eyebrow">QUALITY ASSESSMENT</span>
+
+                        <h3>Overall Data Quality</h3>
+
+                        <p>
+                            Your dataset's calculated quality score.
+                        </p>
+                    </div>
+
+                    <p id="qualityScore">0/100</p>
+
+                    <h4 id="qualityRating">Not analyzed</h4>
+
+                    <p id="qualityPenalty"></p>
+
+                </section>
+
+
+                <!-- VALIDATION RESULTS -->
+
+                <section class="validation-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">DATA VALIDATION</span>
+
+                            <h3>Data Quality Checks</h3>
+
+                            <p>
+                                Review the validation results
+                                and detected data problems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="validationResults"></div>
+
+                </section>
+
+
+                <!-- MISSING VALUES -->
+
+                <section class="data-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">DATA INSPECTION</span>
+
+                            <h3>Missing Values by Column</h3>
+                        </div>
+                    </div>
+
+                    <div id="missingValues"></div>
+
+                </section>
+
+
+                <!-- DATA PREVIEW -->
+
+                <section class="data-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">DATA INSPECTION</span>
+
+                            <h3>Dataset Preview</h3>
+
+                            <p>
+                                Preview the first rows of your uploaded dataset.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="previewTable"></div>
+
+                </section>
+
+
+                <!-- DATA CLEANING -->
+
+                <section class="cleaning-section">
+
+                    <div class="cleaning-content">
+
+                        <div class="cleaning-icon">
+                            <i data-lucide="wand-sparkles"></i>
+                        </div>
+
+                        <div>
+                            <span class="eyebrow">DATA IMPROVEMENT</span>
+
+                            <h3>Clean Your Dataset</h3>
+
+                            <p>
+                                Remove duplicate records, fill missing values
+                                and normalize email formatting.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button id="cleanButton">
+                        <i data-lucide="download"></i>
+                        Clean and Download Dataset
+                    </button>
+
+                    <p id="cleaningMessage"></p>
+
+                </section>
+
+            </section>
+
+
+            <!-- ==================================
+                 ABOUT
+            =================================== -->
+
+            <footer id="about" class="app-footer">
+
+                <div>
+                    <strong>DataShield</strong>
+
+                    <p>
+                        A data quality management platform
+                        for analyzing and improving spreadsheet data.
+                    </p>
+                </div>
+
+                <span>DataShield · Data Quality Management</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================
+     SCRIPTS
+=================================== -->
+
+<script>
+    lucide.createIcons();
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

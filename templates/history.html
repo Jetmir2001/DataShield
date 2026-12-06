@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History | DataShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="history-container">
+
+    <header class="history-header">
+        <div>
+            <h1>Analysis History</h1>
+            <p>Track and review your previous dataset analyses.</p>
+        </div>
+
+        <a href="/" class="back-button">Back to Dashboard</a>
+    </header>
+
+    <section class="history-card">
+
+        <h2>Previous Analyses</h2>
+
+        {% if analyses %}
+
+        <div class="table-wrapper">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>Date</th>
+                        <th>Rows</th>
+                        <th>Columns</th>
+                        <th>Quality Score</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in analyses %}
+                    <tr>
+                        <td>
+    <a href="{{ url_for('analysis_details', analysis_id=item.id) }}">
+        {{ item.filename }}
+    </a>
+</td>
+                        <td>{{ item.upload_date }}</td>
+                        <td>{{ item.total_rows }}</td>
+                        <td>{{ item.total_columns }}</td>
+                        <td>{{ item.quality_score }}/100</td>
+                        <td>
+                            <span class="quality-badge">
+                                {{ item.quality_rating }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-history">
+            <h3>No analyses yet</h3>
+            <p>Upload your first dataset to start building your analysis history.</p>
+            <a href="/">Upload Dataset</a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

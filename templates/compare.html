@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Datasets | DataShield</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="history-container">
+
+    <header class="history-header">
+        <div>
+            <h1>Dataset Comparison</h1>
+            <p>Compare the quality of two previously analyzed datasets.</p>
+        </div>
+
+        <a href="/" class="back-button">Dashboard</a>
+    </header>
+
+    <section class="history-card">
+
+        <h2>Select Datasets</h2>
+
+        {% if error %}
+            <p class="compare-error">{{ error }}</p>
+        {% endif %}
+
+        {% if analyses|length >= 2 %}
+
+        <form method="POST" action="/compare">
+
+            <div class="compare-selection">
+
+                <div>
+                    <label for="first_id">First Dataset</label>
+
+                    <select name="first_id" id="first_id" required>
+                        <option value="">Select dataset</option>
+
+                        {% for item in analyses %}
+                        <option value="{{ item.id }}">
+                            {{ item.filename }} - {{ item.quality_score }}/100
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="second_id">Second Dataset</label>
+
+                    <select name="second_id" id="second_id" required>
+                        <option value="">Select dataset</option>
+
+                        {% for item in analyses %}
+                        <option value="{{ item.id }}">
+                            {{ item.filename }} - {{ item.quality_score }}/100
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="compare-button">
+                Compare Datasets
+            </button>
+
+        </form>
+
+        {% else %}
+
+            <p>You need at least two saved analyses to compare datasets.</p>
+            <a href="/">Upload another dataset</a>
+
+        {% endif %}
+
+    </section>
+
+
+    {% if first and second %}
+
+    <section class="comparison-results">
+
+        <h2>Comparison Results</h2>
+
+        <div class="comparison-grid">
+
+            <div class="comparison-card">
+
+                <h3>{{ first.filename }}</h3>
+
+                <div class="comparison-score">
+                    {{ first.quality_score }}/100
+                </div>
+
+                <p>{{ first.quality_rating }}</p>
+
+            </div>
+
+
+            <div class="comparison-card">
+
+                <h3>{{ second.filename }}</h3>
+
+                <div class="comparison-score">
+                    {{ second.quality_score }}/100
+                </div>
+
+                <p>{{ second.quality_rating }}</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="comparison-table-wrapper">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Dataset A</th>
+                        <th>Dataset B</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Quality Score</td>
+                        <td>{{ first.quality_score }}/100</td>
+                        <td>{{ second.quality_score }}/100</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rows</td>
+                        <td>{{ first.total_rows }}</td>
+                        <td>{{ second.total_rows }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Columns</td>
+                        <td>{{ first.total_columns }}</td>
+                        <td>{{ second.total_columns }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Duplicates</td>
+                        <td>{{ first.duplicates }}</td>
+                        <td>{{ second.duplicates }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Missing Values</td>
+                        <td>{{ first.missing_values }}</td>
+                        <td>{{ second.missing_values }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Invalid Emails</td>
+                        <td>{{ first.invalid_emails }}</td>
+                        <td>{{ second.invalid_emails }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Invalid Ages</td>
+                        <td>{{ first.invalid_ages }}</td>
+                        <td>{{ second.invalid_ages }}</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% if first.quality_score > second.quality_score %}
+
+            <div class="comparison-winner">
+                {{ first.filename }} has the higher quality score.
+            </div>
+
+        {% elif second.quality_score > first.quality_score %}
+
+            <div class="comparison-winner">
+                {{ second.filename }} has the higher quality score.
+            </div>
+
+        {% else %}
+
+            <div class="comparison-winner">
+                Both datasets have the same quality score.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
