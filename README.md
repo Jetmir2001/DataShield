@@ -122,4 +122,9 @@ GitHub: https://github.com/Jetmir2001
 
 ---
 
-*DataShield – Upload, analyze and improve your spreadsheet data.*
+*DataShield – Upload, analyze and improve your spreadsheet data.*<img width="1915" height="902" alt="Screenshot 2026-12-06 112818" src="https://github.com/user-attachments/assets/a8808f50-e614-46f9-bafb-add27489e50d" />
+<img width="1918" height="906" alt="Screenshot 2026-12-06 112739" src="https://github.com/user-attachments/assets/e77b99ab-03c5-4171-b42f-fa37cfcd63fd" />
+<img width="1913" height="910" alt="Screenshot 2026-12-06 112717" src="https://github.com/user-attachments/assets/78986829-9cc9-4684-9bb8-2250c6cff3ed" />
+
+
+
